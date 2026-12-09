@@ -8,21 +8,21 @@
 import PackageDescription
 
 let package = Package(
-    name: "VPNDNSMenuBar",
+    name: "Iguanamous",
     platforms: [.macOS(.v13)],
     products: [
-        .executable(name: "VPNDNSMenuBar", targets: ["VPNDNSMenuBar"]),
-        .library(name: "VPNDNSCore", targets: ["VPNDNSCore"]),
+        .executable(name: "Iguanamous", targets: ["Iguanamous"]),
+        .library(name: "IguanamousCore", targets: ["IguanamousCore"]),
     ],
     dependencies: [
         .package(path: "../StatusItemKit"),
     ],
     targets: [
-        .target(name: "VPNDNSCore"),
+        .target(name: "IguanamousCore"),
         .executableTarget(
-            name: "VPNDNSMenuBar",
-            dependencies: ["VPNDNSCore", .product(name: "StatusItemKit", package: "StatusItemKit")]
+            name: "Iguanamous",
+            dependencies: ["IguanamousCore", .product(name: "StatusItemKit", package: "StatusItemKit")]
         ),
-        .testTarget(name: "VPNDNSCoreTests", dependencies: ["VPNDNSCore"]),
+        .testTarget(name: "IguanamousCoreTests", dependencies: ["IguanamousCore"]),
     ]
 )

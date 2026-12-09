@@ -5,7 +5,7 @@
 #
 # Copyright (c) 2026 Nicholas Smith
 
-# Build VPN & DNS.app via StatusItemKit's shared make-app.sh.
+# Build Iguanamous.app via StatusItemKit's shared make-app.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-exec ../StatusItemKit/scripts/make-app.sh VPNDNSMenuBar "VPN & DNS"
+exec ../StatusItemKit/scripts/make-app.sh Iguanamous Iguanamous

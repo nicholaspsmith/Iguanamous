@@ -6,7 +6,7 @@
 
 import AppKit
 import StatusItemKit
-import VPNDNSCore
+import IguanamousCore
 
 /// Measures download/upload throughput through every candidate city by
 /// tunnelling through each in turn: set the relay location, wait for the

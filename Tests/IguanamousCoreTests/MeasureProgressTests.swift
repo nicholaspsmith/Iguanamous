@@ -5,7 +5,7 @@
 // Copyright (c) 2026 Nicholas Smith
 
 import XCTest
-@testable import VPNDNSCore
+@testable import IguanamousCore
 
 final class MeasureProgressTests: XCTestCase {
     private let start = Date(timeIntervalSince1970: 10_000)

@@ -5,7 +5,7 @@
 // Copyright (c) 2026 Nicholas Smith
 
 import XCTest
-@testable import VPNDNSCore
+@testable import IguanamousCore
 
 private let detKey = CityKey(cc: "us", cityCode: "det")
 private let det = DownCity(key: detKey, name: "Detroit, MI",
