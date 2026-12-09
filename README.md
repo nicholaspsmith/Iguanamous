@@ -1,19 +1,20 @@
-# vpn-dns-menubar
+# Iguanamous
 
-<p align="center"><img src="docs/mascot.png" width="160" alt="Iguanamous, VPN &amp; DNS's menu-bar character, on its app icon"></p>
+<p align="center"><img src="docs/mascot.png" width="160" alt="Iguanamous, the menu-bar iguana, on its app icon"></p>
 
 <p align="center">Part of <strong><a href="https://menumon.nicksmith.software">Menumon</a></strong>.</p>
 
 <p align="center"><img src="docs/animation.png" alt="Iguanamous licking: tongue in (left), and unwinding from the branch and wrapping it again (right)"></p>
 
-![The VPN & DNS menu](screenshots/menu.png)
+![The Iguanamous menu](screenshots/menu.png)
 
-A macOS menu-bar app, **"VPN & DNS.app"**, that shows **Mullvad VPN** and
+**Iguanamous** (called VPN & DNS until 2.0.0) is a macOS menu-bar app,
+**"Iguanamous.app"**, that shows **Mullvad VPN** and
 **Tailscale** as one icon with one dropdown, plus a launchd watcher that keeps
 DNS working while both run at once. Hide the native Mullvad and Tailscale
 menu-bar icons (System Settings ▸ Menu Bar on macOS 27) and use this one.
 
-**Version 1.23.1** · [Changelog](https://github.com/nicholaspsmith/vpn-dns-menubar/releases)
+**Version 2.0.0** · [Changelog](https://github.com/nicholaspsmith/Iguanamous/releases)
 
 ## What you see
 
@@ -36,8 +37,8 @@ Each connection is one thing she does, so the icon shows every state at once:
 Now and then Iguanamous licks: with her tongue in, it flicks out twice; with it
 wrapped round the branch, it unwinds, reels in and wraps the branch again. When
 several Menumon mascots are running they take turns, a second apart:
-Archimedes (Claude Usage), Menu Pimp (Mac Daddy), Carol (SoundChain), Iguanamous
-(VPN & DNS), then Armonitor (Panes), counting only the ones running.
+Archimedes (Claude Usage), Menu Pimp (Mac Daddy), Carol (SoundChain), Iguanamous,
+then Armonitor (Panes), counting only the ones running.
 The animation is skipped when Reduce Motion is on.
 
 **Preferences… ▸ Menu Bar Icon ▸ Dot** swaps the iguana for a single coloured
@@ -63,7 +64,7 @@ Tailscale                                ← section header
   Open Tailscale App…
 ──────────────────────────────────────────
 Preferences…                             ⌘,
-Quit VPN & DNS                           ⌘Q
+Quit Iguanamous                          ⌘Q
 ```
 
 Every option in the menu (a status row, a city, a split-tunnel toggle or
@@ -75,7 +76,7 @@ still running is greyed out until the next poll reads its result. Section
 headers and every row you can't click (footers, progress, the excluded-apps
 heading) are drawn grey.
 
-**Preferences… (⌘,)** opens the **VPN & DNS Preferences** window, Mac Daddy's
+**Preferences… (⌘,)** opens the **Iguanamous Preferences** window, Mac Daddy's
 layout (StatusItemKit's shared `PreferencesPane`); Esc or ⌘W closes it:
 
 - **General**: Start at Login.
@@ -124,7 +125,7 @@ and it stays down until Mullvad lists it again. While a city is down, the app se
 minutes and re-enables the city as soon as it answers; with nothing down it
 sends none. This only applies when the selection is a single city (not a
 country or custom list) and never during a throughput run. The down list
-persists in `~/Library/Application Support/VPNDNSMenuBar/down-cities.json`.
+persists in `~/Library/Application Support/Iguanamous/down-cities.json`.
 
 **Preferences… ▸ Fastest Lists** picks the ranking (Latency, the default, or
 Throughput) and which of the six submenus appear (all by default). Every
@@ -154,7 +155,7 @@ already out come back first) and keeps none of that run's results.
 
 Until the first live measurement completes, the app uses seed values from
 `Resources/bundle/candidates.json`. Results persist in
-`~/Library/Application Support/VPNDNSMenuBar/latency.json`.
+`~/Library/Application Support/Iguanamous/latency.json`.
 
 ### Throughput
 
@@ -181,7 +182,7 @@ nothing, the cities already finished keep their results, and your relay and
 connection are put back. In throughput mode rows read
 `Chicago, IL — ↓ 412 ↑ 88 Mbps`, sorted by download; untested cities sort last
 as `Chicago, IL — 24 ms · not tested`. Results persist in
-`~/Library/Application Support/VPNDNSMenuBar/throughput.json`.
+`~/Library/Application Support/Iguanamous/throughput.json`.
 
 ### Candidate cities
 
@@ -203,14 +204,14 @@ No Accessibility or Automation permission is needed.
 ## Install
 
 ```sh
-git clone https://github.com/nicholaspsmith/vpn-dns-menubar.git
-cd vpn-dns-menubar
+git clone https://github.com/nicholaspsmith/Iguanamous.git
+cd Iguanamous
 ./install.sh
 ```
 
 `install.sh` is idempotent. It:
 
-1. Builds "VPN & DNS.app" (`scripts/build-app.sh`), symlinks it into
+1. Builds "Iguanamous.app" (`scripts/build-app.sh`), symlinks it into
    `~/Applications` (SMAppService needs that location; `build/` stays the
    source of truth, so rebuilds propagate), and opens it.
 2. Generates the launchd plist from the template and bootstraps the DNS watcher
@@ -221,8 +222,8 @@ cd vpn-dns-menubar
 To build and run without installing:
 
 ```sh
-./scripts/build-app.sh   # → build/VPN & DNS.app (stable self-signed identity if present, else ad-hoc)
-open "build/VPN & DNS.app"
+./scripts/build-app.sh   # → build/Iguanamous.app (stable self-signed identity if present, else ad-hoc)
+open build/Iguanamous.app
 ```
 
 Run the tests with `swift test`.
@@ -232,7 +233,7 @@ Run the tests with `swift test`.
 Toggle **Preferences… ▸ General ▸ Start at Login**, or from the shell:
 
 ```sh
-"$HOME/Applications/VPN & DNS.app/Contents/MacOS/VPNDNSMenuBar" --login on   # or: off, status
+~/Applications/Iguanamous.app/Contents/MacOS/Iguanamous --login on   # or: off, status
 ```
 
 Start at Login uses `SMAppService.mainApp`, which can only register the calling
@@ -243,13 +244,13 @@ twice.
 
 ## How it works
 
-The app (`VPNDNSMenuBar`) is built on
+The app (`Iguanamous`) is built on
 [StatusItemKit](https://github.com/nicholaspsmith/StatusItemKit). It polls
 `mullvad` and `tailscale` every 5 s and rebuilds the menu each time it opens.
 It only queries Tailscale while the Tailscale app is running, because the
 Tailscale binary launches the app when it isn't. Mullvad and Tailscale are
 polled separately, so a stalled Tailscale never holds up Mullvad's row. All output parsing, label
-text, and probe/staleness decisions live in the pure, unit-tested `VPNDNSCore`
+text, and probe/staleness decisions live in the pure, unit-tested `IguanamousCore`
 library.
 
 ### The DNS watcher
@@ -268,11 +269,11 @@ cannot exclude Tailscale's system network extension. To reach a tailnet host,
 
 | Path | Role |
 |------|------|
-| `Sources/VPNDNSCore/` | Pure logic: status parsing, presentation, fast cities, latency/throughput stores. |
-| `Sources/VPNDNSMenuBar/` | The AppKit app: menu, icon, probes, `--login`. |
-| `Tests/` | Unit tests for `VPNDNSCore`. |
+| `Sources/IguanamousCore/` | Pure logic: status parsing, presentation, fast cities, latency/throughput stores. |
+| `Sources/Iguanamous/` | The AppKit app: menu, icon, probes, `--login`. |
+| `Tests/` | Unit tests for `IguanamousCore`. |
 | `Resources/bundle/candidates.json` | Candidate city pool with seed latencies (`scripts/refresh-candidates.sh`). |
-| `scripts/build-app.sh` | Builds and signs `build/VPN & DNS.app`. |
+| `scripts/build-app.sh` | Builds and signs `build/Iguanamous.app`. |
 | `dns-watcher/mullvad-tailscale-dns-sync.sh` | The DNS watcher. |
 | `dns-watcher/com.nicholassmith.mullvad-tailscale-dns.plist` | LaunchAgent template (`__SCRIPT__` filled in by `install.sh`). |
 | `install.sh` | Builds and links the app, loads the watcher. |
@@ -281,8 +282,8 @@ cannot exclude Tailscale's system network extension. To reach a tailnet host,
 
 ```sh
 # app (turn Start at Login off in Preferences first)
-pkill -x VPNDNSMenuBar
-rm ~/Applications/"VPN & DNS.app"
+pkill -x Iguanamous
+rm ~/Applications/Iguanamous.app
 
 # DNS watcher
 launchctl bootout "gui/$(id -u)/com.nicholassmith.mullvad-tailscale-dns"
@@ -332,7 +333,7 @@ hiding so no icon strands another.
 | [Claude Usage](https://github.com/nicholaspsmith/claude-usage-menubar) | Claude Code plan limits, resets, and live agent sessions |
 | [Apollo Monitor](https://github.com/nicholaspsmith/apollo-monitor-menubar) | Apollo audio-interface monitor level |
 | [Battery Time](https://github.com/nicholaspsmith/battery-time-menubar) | Time remaining, power mode, and 24h usage |
-| **VPN & DNS** | An iguana for Mullvad + Tailscale state, with a DNS watcher |
+| **Iguanamous** | An iguana for Mullvad + Tailscale state, with a DNS watcher |
 | [Mac Daddy](https://github.com/nicholaspsmith/mac-daddy-menubar) | Kills media trackers, trashes stale downloads, reaps hung processes, watches the UA mixer engine, sweats as your process count climbs, and (optionally) a ⌘Space launcher for apps, arithmetic, unit conversions and emoji |
 | [KeyLight](https://github.com/nicholaspsmith/keylight-menubar) | Ctrl+brightness keys remapped to keyboard backlight |
 | [Homestead](https://github.com/nicholaspsmith/home-assistant-menubar) | Home Assistant dashboards and device controls in the menu |

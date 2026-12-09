@@ -6,7 +6,7 @@
 
 import AppKit
 import StatusItemKit
-import VPNDNSCore
+import IguanamousCore
 
 private let MULLVAD = "/usr/local/bin/mullvad"
 private let TS = "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
@@ -284,7 +284,7 @@ final class App: NSObject, NSApplicationDelegate {
         }
         let support = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("VPNDNSMenuBar")
+            .appendingPathComponent(VPNAndDNSMigration.supportFolder)
         self.store = LatencyStore(pool: pool,
                                   fileURL: support?.appendingPathComponent("latency.json"),
                                   throughputURL: support?.appendingPathComponent("throughput.json"))
@@ -792,7 +792,7 @@ final class App: NSObject, NSApplicationDelegate {
         openTS.target = self
         menu.addItem(openTS)
 
-        PreferencesMenu.addFooter(to: menu, appName: "VPN & DNS") { [weak self] in self?.preferences.show() }
+        PreferencesMenu.addFooter(to: menu, appName: "Iguanamous") { [weak self] in self?.preferences.show() }
         KeepOpenMenu.apply(to: menu.items)
 
         openMenu = OpenMenu(header: header, mullvad: mv, splitTunnel: split, cities: cities,
@@ -1013,6 +1013,9 @@ final class App: NSObject, NSApplicationDelegate {
 // SMAppService.mainApp, which can only register the calling process's own bundle,
 // so this is the only way an installer or script can turn it on.
 LoginCLI.runIfRequested()
+
+// Before 2.0.0 this app was VPN & DNS: quit that, move its login item and settings here.
+VPNAndDNSCutover.run()
 
 let app = NSApplication.shared
 let delegate = App()

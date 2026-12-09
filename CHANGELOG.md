@@ -8,6 +8,12 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [2.0.0] - 2026-12-09
+
+- VPN & DNS is now **Iguanamous**, after its mascot: the app is `Iguanamous.app`, its menu ends **Quit Iguanamous**, and its window is **Iguanamous Preferences**. The repository moved to [nicholaspsmith/Iguanamous](https://github.com/nicholaspsmith/Iguanamous)
+- On its first launch Iguanamous quits VPN & DNS and brings over its icon choice, Fastest-list settings, latency and throughput measurements and down cities. If VPN & DNS started at login, Iguanamous does instead
+- New bundle ID, `com.nicholaspsmith.Iguanamous`; settings now live in `~/Library/Application Support/Iguanamous`
+
 ## [1.23.1] - 2026-12-04
 
 - Disconnecting Mullvad no longer looks hung. Tailscale can stop answering for about half a minute after Mullvad disconnects, and the menu used to wait for it before showing anything. Mullvad's row now updates on its own

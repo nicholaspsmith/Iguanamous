@@ -5,8 +5,8 @@
 #
 # Copyright (c) 2026 Nicholas Smith
 
-# Install vpn-dns-menubar:
-#   1) build the standalone "VPN & DNS.app" and symlink it into ~/Applications
+# Install Iguanamous:
+#   1) build the standalone "Iguanamous.app" and symlink it into ~/Applications
 #   2) load the launchd DNS-sync agent (toggles Tailscale accept-dns with Mullvad)
 # Optional: `./install.sh --swiftbar` also wires the retired SwiftBar plugin
 # fallback (see README).
@@ -43,18 +43,18 @@ parity_handoff() {   # 0 = parity installed it; 1 = build it here; exits if the 
 if ! parity_handoff; then
     "$SRC_DIR/scripts/build-app.sh"
     mkdir -p "$HOME/Applications"
-    ln -sfn "$SRC_DIR/build/VPN & DNS.app" "$HOME/Applications/VPN & DNS.app"
-    echo "Linked app -> ~/Applications/VPN & DNS.app (SMAppService requires it there)"
+    ln -sfn "$SRC_DIR/build/Iguanamous.app" "$HOME/Applications/Iguanamous.app"
+    echo "Linked app -> ~/Applications/Iguanamous.app (SMAppService requires it there)"
 
     # Ask to turn on Start at Login. SMAppService can only register the calling
     # process's own bundle, so this runs the installed binary's headless --login.
-    APP="$HOME/Applications/VPN & DNS.app"
-    BIN="$APP/Contents/MacOS/VPNDNSMenuBar"
-    PROC="${APP##*/}/Contents/MacOS/VPNDNSMenuBar"   # matches the symlink-resolved path too
+    APP="$HOME/Applications/Iguanamous.app"
+    BIN="$APP/Contents/MacOS/Iguanamous"
+    PROC="${APP##*/}/Contents/MacOS/Iguanamous"   # matches the symlink-resolved path too
     if [ "$("$BIN" --login status 2>/dev/null)" = "on" ]; then
         echo "Start at Login: already on"
     elif [ -t 0 ]; then
-        read -r -p "Start VPN & DNS at login? [Y/n] " answer
+        read -r -p "Start Iguanamous at login? [Y/n] " answer
         case "$answer" in
             [nN]*) echo "Start at Login: left off (turn it on from the menu)" ;;
             *) if "$BIN" --login on >/dev/null; then
@@ -78,6 +78,15 @@ if ! parity_handoff; then
     fi
     /usr/bin/open "$APP"
 fi
+
+# The app was "VPN & DNS.app" before 2.0.0. Drop a link this script made to
+# the old build; a link parity owns is left to parity (Iguanamous quits that
+# app and takes over its settings and login item on first launch).
+OLD_LINK="$HOME/Applications/VPN & DNS.app"
+case "$(readlink "$OLD_LINK" 2>/dev/null)" in "$SRC_DIR"/*|*/vpn-dns-menubar/build/*)
+    rm "$OLD_LINK" && echo "Removed old link ~/Applications/VPN & DNS.app"
+        ;;
+esac
 
 # --- launchd DNS-sync agent ------------------------------------------------
 LABEL="com.nicholassmith.mullvad-tailscale-dns"

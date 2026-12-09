@@ -7,9 +7,9 @@
 import AppKit
 import StatusItemKit
 import SwiftUI
-import VPNDNSCore
+import IguanamousCore
 
-/// VPN & DNS's Preferences window (menu ▸ Preferences…, ⌘,): Start at Login,
+/// Iguanamous's Preferences window (menu ▸ Preferences…, ⌘,): Start at Login,
 /// how the Fastest lists rank and which of them show, measuring latency and
 /// throughput, and the menu-bar icon.
 /// It replaced the Settings and Icon submenus, as in Mac Daddy and the rest
@@ -189,9 +189,9 @@ extension RankMode {
 }
 
 extension PreferencesPane {
-    /// VPN & DNS's window, re-reading its model each time it is shown.
+    /// Iguanamous's window, re-reading its model each time it is shown.
     static func vpnDNS(model: PreferencesModel) -> PreferencesPane {
-        let pane = PreferencesPane(appName: "VPN & DNS") { PreferencesView(model: model) }
+        let pane = PreferencesPane(appName: "Iguanamous") { PreferencesView(model: model) }
         pane.onShow = { model.refresh() }
         return pane
     }

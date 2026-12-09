@@ -5,7 +5,7 @@
 #
 # Copyright (c) 2026 Nicholas Smith
 
-# <bitbar.title>VPN &amp; DNS Control</bitbar.title>
+# <bitbar.title>Iguanamous (VPN &amp; DNS) Control</bitbar.title>
 # <bitbar.version>v1.0</bitbar.version>
 # <bitbar.author>Claude Code</bitbar.author>
 # <bitbar.desc>One menu-bar icon consolidating Mullvad VPN + Tailscale, with live accept-dns status.</bitbar.desc>
