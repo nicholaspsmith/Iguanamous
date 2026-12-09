@@ -8,6 +8,11 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [2.0.1] - 2026-12-09
+
+- Updated StatusItemKit to 0.40.1
+- The app is now called Iguanamous, after its mascot, and its new bundle ID, `com.nicholaspsmith.Iguanamous`, keeps its turn in the twice-a-minute mascot animations, right after Carol
+
 ## [2.0.0] - 2026-12-09
 
 - VPN & DNS is now **Iguanamous**, after its mascot: the app is `Iguanamous.app`, its menu ends **Quit Iguanamous**, and its window is **Iguanamous Preferences**. The repository moved to [nicholaspsmith/Iguanamous](https://github.com/nicholaspsmith/Iguanamous)

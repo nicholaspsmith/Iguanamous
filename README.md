@@ -14,7 +14,7 @@
 DNS working while both run at once. Hide the native Mullvad and Tailscale
 menu-bar icons (System Settings ▸ Menu Bar on macOS 27) and use this one.
 
-**Version 2.0.0** · [Changelog](https://github.com/nicholaspsmith/Iguanamous/releases)
+**Version 2.0.1** · [Changelog](https://github.com/nicholaspsmith/Iguanamous/releases)
 
 ## What you see
 
